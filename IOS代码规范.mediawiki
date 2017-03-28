@@ -1,0 +1,120 @@
+一、前缀【 MJN/NX/QNX 】 （以下都以拿下分期举例）
+1.  公司类名统一使用前缀  MJN/NX/QNX 。
+        例如拿下理财NXTestViewController
+2.  在新建Category的时候，命名文件名的时候，通常的使用方法是 原类名 + ’+’ + 类别名。类别名字同样要使用公司统一前缀NX，再加具体的扩展功能名字，以防止和其他的第三方库命名冲突，产生错      误。
+        NSString+NXRegParser.h
+3.  在Category中添加新方法的时候，为防止与官方库或者第三方库产生命名冲突，原则上是要在每个方法前面增加公司前缀NX，此处可以视情况不适用前缀
+4.  命名协议、函数（C）、常量以及typedef结构的时候使用前缀NX
+        例：
+        协议：@protocol NXCodingStandardProtocol <NSObject> @end
+        函数：void NXTestCodeStandard();
+        常量： extern NSString * const NXConstantValue;
+        typedef ：
+              typedef NS_ENUM(NSInteger, NXCodeStatus) {
+                            NXCodeStatusRight,
+                            NXCodeStatusWrong
+              };
+二、命名规则
+1.  基本的命名规则使用驼峰式命名规则，中间不使用任何分隔符，避免使用缩写, 尽量使用英文命名避免使用中文拼音命名
+       类名、协议名，首字母为大写字母
+       属性名、变量名，首字母为小写字母
+       函数名和参数首字母为小写字母
+2.  不能使用系统预留的关键字，比如id 等
+3.  不要使用下划线来标记私有方法，这个是苹果的保留字段，贸然使用可能会导致不可知的冲突
+4.  成员变量和属性命名
+           属性名不要以new开头，会产生编译器的警告
+                     @interface NXTestObject : NSObject {
+                              NSString *testName;
+                       }
+                     @property (nonatomic, strong) NSString *featureName;
+                     @property (nonatomic, assign) BOOL      isFinished;
+                     @end
+           声明属性的时候如果同时存在nonatomic 和其他内存标记比如strong,weak,retain,copy,assign 等，则把nonatomic放在前面。
+            例：@property (nonatomic, strong) NSString *attributeName;
+5.  实例方法命名
+方法名字要避免使用new，copy等词开头，这些在arc的环境下会被编译器认为是需要生成新的内存或者是引用计数加1，如果不是真的这种需求需要则要避免
+方法的参数名字都要以 _  结尾
+在方法有多个参数的时候，后面的参数一定要使用参数名，不能省略避免产生可读性方面的歧义
+            +(int64_t)MathCombination:(NSInteger)totaNXount :
+          (NSInteger)subCount;//这种不允许第二个参数没有名字
+        使用get命名方法，只用于间接返回对象或者数值的时候，在返回多个值的时候适用这个形式
+ - (void)getLineDash:(float *)pattern_ count:(int *)count_ 
+phase:(float *)phase_; 
+6.  代理协议方法
+       @required的方法在上面，@optional的方法在下面
+            @protocol NXTestDelegate <NSObject>
+            @required
+             - (void)testObject:(NXTestObject *)testObject_   testDidFinished:(BOOL)isSuccess_;
+             @optional
+             - (void)testObject:(NXTestObject *)testObject_   testWillFinished:(BOOL)isSuccess_;
+             @end
+         用能指明发送信息的类的名字作为delegate方法名的开头
+             -(UITableViewCell *)tableView:(UITableView *)aTableView  cellForRowAtIndexPath:(NSindexPath *)indexPath;
+             -(void)application:(UIApplication *)application  didReceiveRemoteNotification:(NSDictionary *)userInfo;
+         其他的参数在附在前一条的后面，除非只有一个参数the sender
+             - (void)applicationDidBecomeActive:(UIApplication *)application;
+ 询问delegate某个操作是否需要执行时使用should
+             - (BOOL)application:(UIApplication)application  shouldSaveApplicationState:(NSCoder *)coder;
+7.  宏定义命名使用K_+全大写+下划线的格式，用下划线来分割每个单词
+      例：#define K_MAX_VALUE 1
+8.  使用typedef NS_ENUM(XXX, XXX)代替typedef enum, 新版的xcode 中更建议使用前面一种方式来定义枚举类型
+9.  通知名字定义规则 `NX + 通知名字 + Notiﬁcation
+      例：NXUserLoginSuccessNotification`
+10.  布尔类型的参数或者属性名字，要使用语气助词或者判断动词开头(is, should, can, could等) ，根据要表达的意思来确定使用哪个。
+        例：isFinished, shouldCheckPassword, couldUseGPSService ...
+11.  定义UI控件对应的属性名、变量名等，要在表达意思的单词后面加上相应的控件名
+        例：
+           UIView                              *containerView;
+           UIButton                            *loginButton;
+           UILabel                             *nameLabel;
+           UITextField                        *passwordField;
+           UIActivityIndicatorView     *loadingIndicatorView;
+ 
+三、空格和大括号的使用规则
+1.  if / else / switch / while等后面要跟一个空格，大括号直接跟在同一行不要另外换行
+         if (YES) {
+         } else {
+         }  
+2.  类声明后或方法实现的时候，在方法声明完毕后 大括号直接跟在方法声明后
+                - (void)testMethod {
+                }
+           紧跟在类声明或扩展后
+               @interface NXTestObject: NSObject {
+                    NSString *mTestVar;
+                }
+                @end
+3.  逗号后面要跟一个空格
+         @property (strong, nonatomic) NSString *testA;
+         NSLog(@"follow with a space %@", @"");
+         typedef NS_ENUM(NSInteger, NXTestType) {}
+4.  @property、方法声明的-/+要跟一个空格
+         @property (assign, nonatomic) NSInteger minValue;
+         - (void)testMethod {}
+四、其他规则
+1.  声明属性或成员变量的时候的对齐及顺序规则先用功能块声明各个属性，在每个功能块根据基本类型和对象类型来分开
+                #pragma mark - Test Feature
+                @property (nonatomic, assign) BOOL      mShouldTestA;
+                @property (nonatomic, assign) NSInteger mTestAmount;
+                @property (nonatomic, strong) NSString *mTestFeatureName;
+                @property (nonatomic, strong) NSDate   *mTestBirthday;
+                #pragma mark - Test Feature 2
+                ...
+            如果基本类型和对象类型声明必须混在一起，则需要保持基本类型和*号后面的名字开始对齐
+                #pragma mark – 对象和基本类型混在一起的情况
+                @property (nonatomic) NSInteger         mMixAmount;
+                @property (nonatomic, strong) NSObject *mMixedObject;
+                @property (nonatomic, assign) BOOL      mIsMixed;
+ 
+            要保持属性名对齐
+                #pragma mark – 属性名要对齐
+                @property (nonatomic, strong) NXTestLongNameObject  *mLongNameObject;
+                @property (nonatomic, strong) NSString     *mTestFeatureName;
+                @property (nonatomic, strong) NSDate           *mTestBirthday;
+           声明成员变量的时候也要遵守以上几个规则
+               @interface NXTestObject : NSObject {
+                   NSInteger         mTestAmount;
+                   BOOL              mIsFinished;
+                   NSString         *mTestFeatureName;
+                   NXLongNameObject *mLongNameObject;
+               }
+               @end
