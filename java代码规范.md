@@ -1,8 +1,7 @@
-概述
-本文是沐金农开发推荐的编码建议。众所周知，好的代码一定是"简洁、明确、逻辑清晰并且好看的代码"。写得一手好代码有助于你的提级审核。
-名词解释
-原则
-设计环节
+ 
+# 概述
+本文是开发推荐的编码建议。众所周知，好的代码一定是"简洁、明确、逻辑清晰并且好看的代码"。写得一手好代码有助于你的提级审核。
+# 原则
 无单点
 会话无状态（Stateless）
 可运维，可监控
@@ -29,7 +28,7 @@ TransInfoDO transInfoDO = TransInfoConverter.convertTransInfoToDO(transInfo);
 return String.valueOf(transInfoDAO.insert(transInfoDO));
 建议面向接口编程，使用Spring来管理bean的生命周期。
 代码必须格式化。IDE的格式化配置：IDEA code format setting
-注释规范
+# 注释规范
 类注释，必须描述该类的职责，建议写上类作者，版本，日期 代码范例：
 /**
  * Created by BaoJiawei on 5/4/2015.
@@ -426,3 +425,4 @@ web安全
 对有权限的验证，除了功能权限(uri)的判断外，还需要特别注意数据权限，防止用户更改浏览器的id而访问或者修改不属于自己的数据。
 接口要明确谁会调用，应当有ip 或 token 校验机制
 公司内部的调用，同机房的应当走内网域名调用
+ 
